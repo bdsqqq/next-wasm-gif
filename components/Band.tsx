@@ -1,4 +1,5 @@
 type BandPropsBasic = {
+  children: React.ReactNode;
   padless?: boolean;
   cta?:
     | {
@@ -108,8 +109,8 @@ const Band: React.FC<BandProps> = ({
                 {cta.text ? "— " + cta.text : cta.child}
               </ExternalLink>
             ) : (
-              <NextLink href={cta.target} passHref>
-                <a>{cta.text ? "— " + cta.text : cta.child}</a>
+              <NextLink href={cta.target}>
+                {cta.text ? "— " + cta.text : cta.child}
               </NextLink>
             )}
           </motion.div>

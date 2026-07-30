@@ -1,4 +1,5 @@
 interface ExternalLinkProps {
+  children: React.ReactNode;
   href?: string;
   aClassList?: string;
 }

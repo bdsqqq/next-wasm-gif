@@ -6,7 +6,7 @@ export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [gif, setGif] = useState<string | undefined>();
   const [IS_COMPATIBLE] = useState(typeof SharedArrayBuffer === "function");
-  const [error, setError] = useState();
+  const [error, setError] = useState<unknown>();
 
   const load = async () => {
     try {
@@ -37,7 +37,7 @@ export default function Home() {
 
     // Create a URL
     const url = URL.createObjectURL(
-      new Blob([data.buffer], { type: "image/gif" })
+      new Blob([new Uint8Array(data)], { type: "image/gif" })
     );
     setGif(url);
     setIsProcessing(false);
@@ -51,7 +51,7 @@ export default function Home() {
 
   return (
     <Container>
-      <AnimatePresence exitBeforeEnter>
+      <AnimatePresence mode="wait">
         {!IS_COMPATIBLE ? (
           <Band key="band00" gridless id="supports">
             <p className="text-2xl">
